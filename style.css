@@ -1,0 +1,366 @@
+/* style.css - FINAL PREMIUM VERSION */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* GLOBAL RESET */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+    padding-top: 80px; /* Header space */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ================= 1. PREMIUM NAVBAR ================= */
+.navbar {
+    background: linear-gradient(90deg, #0f2027, #203a43, #2c5364); /* Premium Dark Gradient */
+    height: 70px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+.logo span { color: #f59e0b; }
+
+/* Search Bar */
+.search-container { flex-grow: 1; max-width: 500px; margin: 0 30px; }
+.search-container form { display: flex; width: 100%; position: relative; }
+.search-container input {
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.9);
+    transition: 0.3s;
+}
+.search-container input:focus { background: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.5); }
+.search-container button {
+    position: absolute;
+    right: 5px;
+    top: 3px;
+    background: #f59e0b;
+    color: white;
+    border: none;
+    padding: 7px 15px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Nav Links */
+.nav-right { display: flex; align-items: center; gap: 25px; }
+.nav-links { list-style: none; display: flex; gap: 20px; }
+.nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 500; transition: 0.3s; }
+.nav-links a:hover { color: #f59e0b; }
+
+/* Cart & User Buttons */
+.user-actions { display: flex; align-items: center; gap: 15px; }
+.cart-icon { color: white; font-size: 1.3rem; position: relative; transition: 0.3s; }
+.cart-icon:hover { transform: scale(1.1); color: #f59e0b; }
+.cart-badge {
+    position: absolute; top: -8px; right: -8px;
+    background: #ff4757; color: white;
+    font-size: 0.7rem; padding: 2px 6px;
+    border-radius: 50%; font-weight: bold;
+}
+.btn-login {
+    border: 2px solid #f59e0b; color: #f59e0b;
+    padding: 6px 20px; border-radius: 30px;
+    text-decoration: none; font-weight: 600; transition: 0.3s;
+}
+.btn-login:hover { background: #f59e0b; color: white; }
+.btn-logout { background: #ff4757; padding: 6px 20px; border-radius: 30px; color: white; text-decoration: none; font-size: 0.9rem; }
+
+/* ================= 2. HERO SECTION (BANNER) ================= */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+    height: 450px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+}
+.hero h1 { font-size: 3.5rem; margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+.hero p { font-size: 1.2rem; margin-bottom: 25px; color: #ddd; }
+
+/* SHOP NOW BUTTON (HERO) */
+.btn-hero {
+    background: linear-gradient(45deg, #ff9966, #ff5e62);
+    color: white;
+    padding: 12px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(255, 94, 98, 0.4);
+    transition: transform 0.3s;
+}
+.btn-hero:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(255, 94, 98, 0.6); }
+
+/* ================= 3. PRODUCT CARDS (MAST UI) ================= */
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; flex: 1; }
+.section-title { text-align: center; font-size: 2rem; margin-bottom: 40px; color: #2c3e50; font-weight: 700; position: relative; }
+.section-title::after { content: ''; width: 80px; height: 4px; background: #f59e0b; display: block; margin: 10px auto; border-radius: 2px; }
+
+.products-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+
+.product-card {
+    background: white;
+    width: 260px;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+
+.img-box { height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+.img-box img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform 0.3s; }
+.product-card:hover img { transform: scale(1.1); }
+
+.details h3 { font-size: 1.1rem; color: #333; margin: 10px 0; height: 45px; overflow: hidden; }
+.price { color: #27ae60; font-weight: 800; font-size: 1.3rem; display: block; margin-bottom: 15px; }
+
+/* ADD TO CART & BUY NOW BUTTONS */
+.btn-add {
+    display: block;
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 10px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+    box-shadow: 0 4px 10px rgba(30, 60, 114, 0.3);
+    transition: 0.3s;
+}
+.btn-add:hover { background: linear-gradient(45deg, #2a5298, #1e3c72); transform: translateY(-2px); }
+
+/* ================= 4. MODERN FOOTER ================= */
+.footer {
+    background: #111;
+    color: #bbb;
+    padding: 60px 0 20px 0;
+    margin-top: 60px;
+}
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0 20px;
+    gap: 30px;
+}
+.footer-section { flex: 1; min-width: 250px; }
+.footer-section h3 { color: white; font-size: 1.2rem; margin-bottom: 20px; position: relative; }
+.footer-section h3::before { content: ''; position: absolute; left: 0; bottom: -8px; width: 50px; height: 2px; background: #f59e0b; }
+.footer-section p { font-size: 0.9rem; line-height: 1.6; }
+.footer-section ul { list-style: none; }
+.footer-section ul li { margin-bottom: 10px; }
+.footer-section ul li a { color: #bbb; text-decoration: none; transition: 0.3s; }
+.footer-section ul li a:hover { color: #f59e0b; padding-left: 5px; }
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #333;
+    margin-top: 40px;
+    padding-top: 20px;
+    font-size: 0.85rem;
+}
+/* --- PREMIUM ANIMATED BUTTONS --- */
+
+/* Common Button Style */
+.btn-cart, .btn-buy {
+    display: inline-block; /* Isse button ka shape aayega */
+    padding: 10px 20px;
+    border-radius: 50px; /* Gol kinare (Round Shape) */
+    text-decoration: none; /* Line hatayi */
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: white;
+    text-align: center;
+    transition: all 0.3s ease; /* Animation Speed */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Halka Shadow */
+    border: none;
+    margin: 5px; /* Thoda gap */
+}
+
+/* 1. Add to Cart Button (Royal Blue Gradient) */
+.btn-cart {
+    background: linear-gradient(45deg, #1e3c72, #2a5298);
+}
+
+/* 2. Buy Now Button (Bright Orange Gradient) */
+.btn-buy {
+    background: linear-gradient(45deg, #f59e0b, #d97706);
+}
+
+/* --- HOVER ANIMATION (Magic) --- */
+.btn-cart:hover, .btn-buy:hover {
+    transform: translateY(-3px) scale(1.05); /* Upar uthega aur thoda bada hoga */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2); /* Shadow gehri ho jayegi */
+    filter: brightness(1.1); /* Thoda chamkega */
+}
+
+/* Icon thoda gap de */
+.btn-cart i, .btn-buy i {
+    margin-right: 5px;
+}
+/* --- PRODUCT BADGES (Sale/New Tags) --- */
+.product-card {
+    position: relative; /* Badge ko kone me set karne ke liye */
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.badge-new { background: #27ae60; } /* Green for New */
+.badge-sale { background: #ff4757; } /* Red for Sale */
+/* --- TOAST NOTIFICATION (Premium Message) --- */
+#toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 50px;
+    padding: 16px;
+    position: fixed;
+    z-index: 10000;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#toast.show {
+    visibility: visible;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+@keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+}
+
+@keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+}
+/* --- POPUP MODAL CSS (Add to bottom of style.css) --- */
+
+.popup-overlay {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.85); /* Gehra Kala Background */
+    z-index: 999999; /* <--- Header se bhi upar */
+    display: none; /* JS isko 'flex' karega */
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px); /* Piche ka dhundhla karega */
+}
+
+.popup-content {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bounce Effect */
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+@keyframes popIn { 
+    from { transform: scale(0.5); opacity: 0; } 
+    to { transform: scale(1); opacity: 1; } 
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px; 
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: rgba(255,255,255,0.8);
+    transition: 0.3s;
+    line-height: 20px;
+}
+.close-btn:hover { color: white; transform: rotate(90deg); }
+
+/* Timer Box Design */
+.timer-box { 
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    margin: 25px 0; 
+}
+.time-unit { 
+    background: rgba(255,255,255,0.2); 
+    padding: 10px; 
+    border-radius: 12px; 
+    min-width: 75px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.time-unit span { 
+    font-size: 2rem; 
+    font-weight: 800; 
+    display: block; 
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.time-unit small { 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+    opacity: 0.9;
+}
